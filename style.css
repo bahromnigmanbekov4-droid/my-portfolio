@@ -32,3 +32,8 @@
 @media(max-width:700px){.hero{height:700px}.tool-stack{left:8%;right:8%;bottom:64px;width:auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;transform:rotate(-5deg)}.tool-stack .tool{width:100%;height:auto;aspect-ratio:1;border-radius:13px}.tool-stack .tool img,.tool-stack .tool svg{width:62%;height:62%}.tool-stack .figma svg{width:42%;height:68%}.tool-stack .javascript{font-size:clamp(25px,7vw,43px);padding:7px}}
 @media(max-width:380px){.hero{height:650px}.tool-stack{bottom:66px;gap:10px}.tool-stack .tool{border-radius:11px}}
 @media(max-width:700px){.tool-stack{left:auto;right:8%;width:84%;max-width:360px}}
+
+.preview-extra{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.preview-granit{background:radial-gradient(ellipse at 25% 40%,#b9aa94,#6e6254 55%,#342e29);color:#fff}.preview-game{background:radial-gradient(ellipse at 60% 35%,#5f76b3,#222a4b 58%,#111522);color:#fff}.extra-title{font-size:clamp(42px,7vw,82px);font-weight:900;line-height:.85;letter-spacing:-.07em}.extra-title em{font-family:var(--hand);font-weight:600}.extra-caption{margin-top:24px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.project{cursor:pointer}
+
+.project-preview.preview-image{height:auto;aspect-ratio:16/9;border:1px solid #1a1a1a;background:#111;transform:none}.project-preview.preview-image img{display:block;width:100%;height:100%;object-fit:cover}.project:hover .project-preview.preview-image{transform:translateY(-5px) rotate(-.5deg);box-shadow:7px 8px 0 #151515}
+@media(max-width:700px){.project-preview.preview-image{height:auto;aspect-ratio:16/9}}

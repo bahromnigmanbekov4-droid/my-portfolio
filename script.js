@@ -127,12 +127,6 @@ let initialLanguage = 'en';
 try { initialLanguage = localStorage.getItem('portfolio-language') || 'en'; } catch { /* English remains available. */ }
 setLanguage(initialLanguage);
 languageSelect.addEventListener('change', event => setLanguage(event.target.value));
-document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => {
- lastTrigger = button;
- activeProject = button.dataset.project;
- updateDialog();
- dialog.showModal();
-}));
 document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => lastTrigger?.focus());
 dialog.addEventListener('click', event => {
