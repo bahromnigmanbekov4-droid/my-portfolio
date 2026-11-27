@@ -26,19 +26,8 @@ const translations = [
  ['#work .section-eyebrow>span:first-child', '02 / G‘OYADAN INTERFEYSGACHA', '02 / ОТ ИДЕИ К ИНТЕРФЕЙСУ'],
  ['#work-title', 'tanlangan <span class="hand">ishlar.</span>', 'избранные <span class="hand">работы.</span>'],
  ['.work-note', 'kichik detallar.<br>katta farq. ✳', 'маленькие детали.<br>большая разница. ✳'],
- ['.studio-nav>span', 'Mustaqil dizayn va dasturlash ↗', 'Независимый дизайн и разработка ↗'],
- ['.studio-title', 'Kamroq,<br><em>lekin yaxshiroq.</em>', 'Меньше,<br><em>но лучше.</em>'],
- ['.studio-footer', 'MAQSADLI RAQAMLI YECHIMLAR. ', 'ЦИФРОВЫЕ РЕШЕНИЯ СО СМЫСЛОМ. ', 'lead'],
  ['[data-project="studio"] .project-info strong', '01 — Studiya sayti', '01 — Лендинг студии'],
  ['[data-project="studio"] .project-info small', 'Interfeys konsepti · HTML va CSS', 'Концепт интерфейса · HTML и CSS'],
- ['.dash-top', 'Umumiy ko‘rinish ', 'Обзор ', 'lead'],
- ['.dash-top>span', 'Oxirgi 7 kun ⌄', 'За 7 дней ⌄'],
- ['.dash-subtitle', 'Har kuni kichik bir yutuq.', 'Небольшой прогресс каждый день.'],
- ['.metric-row>span:first-child small', 'Jami daromad', 'Общий доход'],
- ['.metric-row>span:last-child small', 'Faol foydalanuvchilar', 'Активные пользователи'],
- ['.chart-title', 'Faollik ', 'Активность ', 'lead'],
- ['.chart-title small', 'Shu hafta', 'Эта неделя'],
- ['.chart-days', 'Du　 Se　 Ch　 Pa　 Ju　 Sh　 Ya', 'Пн　 Вт　 Ср　 Чт　 Пт　 Сб　 Вс'],
  ['[data-project="dashboard"] .project-info strong', '02 — Tahlil paneli', '02 — Панель аналитики'],
  ['[data-project="dashboard"] .project-info small', 'UI konsepti · Moslashuvchan dizayn', 'UI-концепт · Адаптивный дизайн'],
  ['.sample-note', 'Ijodiy tajribalarim — interfeys konseptlari va izlanishlar.', 'Моя творческая площадка — концепты интерфейсов и эксперименты.'],
@@ -65,11 +54,12 @@ const translations = [
 ];
 const bindings = translations.map(([selector, uz, ru, mode = 'html']) => {
  const element = document.querySelector(selector);
- if (!element) throw new Error(`Translation target missing: ${selector}`);
+ // A missing optional target must not disable language switching for the whole page.
+ if (!element) return null;
  const node = mode === 'lead' ? [...element.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()) : null;
  const read = () => mode === 'lead' ? node.textContent : mode === 'text' ? element.textContent : mode === 'html' ? element.innerHTML : element.getAttribute(mode);
  return { element, node, mode, values: { en: read(), uz, ru } };
-});
+}).filter(Boolean);
 // The second line of the handwritten hero note is a separate text node.
 const noteTail = [...document.querySelector('.hero-note').childNodes].filter(n => n.nodeType === 3 && n.textContent.trim())[1];
 const noteLines = { en: noteTail.textContent, uz: 'juda katta ishtiyoq.', ru: 'много вдохновения.' };
